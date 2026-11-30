@@ -1,0 +1,10 @@
+﻿namespace GymMangmentSystemDemo_02.Entites
+{
+    public abstract class BaseEntity
+    {
+        public int Id { get; set; }
+        public DateTime CreatedAt { get; set; }
+
+        public DateTime UpdtaedAt { get; set; }
+    }
+}
