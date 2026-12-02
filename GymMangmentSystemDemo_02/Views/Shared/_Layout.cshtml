@@ -11,16 +11,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-    <!-- BACKEND: assets/ folder -->
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons/font/bootstrap-icons.min.css" />
-    <!-- BACKEND: assets/ folder -->
+    
     <link rel="stylesheet" href="~/css/route.css" />
 </head>
 <body>
     <div class="app">
         <aside class="sidebar">
-            <!-- BACKEND: Links  instead of .html files -->
+          
             <a class="brand" asp-controller="Home" asp-action="Index">
                 <span class="brand-mark">R</span>
                 <span class="brand-text">
@@ -73,8 +71,8 @@
                         <span class="date-chip"><i class="bi bi-calendar3"></i>@DateTime.Now.ToString("dddd, d MMM yyyy")</span>
                 </div>
             </header>
-
-    </header>
+ 
+     
     <div class="container">
         <main class="content">
             @RenderBody()
