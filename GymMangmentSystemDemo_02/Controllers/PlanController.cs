@@ -1,6 +1,9 @@
 ﻿using GymMangmentSystemDemo_02.Context;
+using GymMangmentSystemDemo_02.Entites;
 using GymMangmentSystemDemo_02.Repositories.Contract;
 using GymMangmentSystemDemo_02.Repsitories;
+using GymMangmentSystemDemo_02.Service.Contract;
+using GymMangmentSystemDemo_02.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,22 +11,22 @@ namespace GymMangmentSystemDemo_02.Controllers
 {
     public class PlanController : Controller
     {
-        private readonly IPlanRepositoriy planRepositoriy;
-        private readonly IMembershipRepository membershipRepository;
+        private readonly IPlanService _planService;
 
-        public PlanController(IPlanRepositoriy planRepositoriy,IMembershipRepository membershipRepository)
+        public PlanController(IPlanService planService)
         {
-            this.planRepositoriy = planRepositoriy;
-            this.membershipRepository = membershipRepository;
-        }
+            _planService = planService;
+        }           
+         
 
 
         public async Task<IActionResult> Index(CancellationToken ct)
         {
       
+            var planViewModels = await _planService.GetAllPlansAsync(ct);
 
-            var plans = await  planRepositoriy.GetAllAsync(ct);
-            return View(plans); 
+
+            return View(planViewModels);
 
         }
 
@@ -32,26 +35,66 @@ namespace GymMangmentSystemDemo_02.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id,CancellationToken ct)
         {
-            var plan = await planRepositoriy.GetByIdAsync(id, ct);
-
-
-            if(plan is null || !plan.IsActive)
+           var planToUpdate = await _planService.GetPlanToUpdateAsync(id, ct);
+            if(planToUpdate is null)
             {
-                TempData["ErrorMessage"] = "This Plan Cannot be Updated Because either not Active Memberships";
+                TempData["ErrorMessage"] = "Plan Cannot be Updated";
                 return RedirectToAction(nameof(Index));
             }
 
-            var hasActiveMemberships = await membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now,ct);
-
-            if (hasActiveMemberships)
-            {
-                return RedirectToAction(nameof(Index));
-            }
-
-
-
-            return View(plan);
+            return View(planToUpdate  );
         }
+
+        //[ValidateAntiForgeryToken]
+        [HttpPost]
+
+
+        public async Task<IActionResult> Edit([FromRoute] int id, UpdatePlanViewModel UpdatePlan, CancellationToken ct)
+        {
+
+            if (!ModelState.IsValid)
+            {
+                return View(UpdatePlan);
+            }
+
+
+            var result = await _planService.UpdatePlanAsync(id, UpdatePlan, ct);
+
+            if (result)
+                {
+                    TempData["SuccessMessage"] = "Plan Updated Successfully"; 
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                ModelState.AddModelError("", "Plan Cannot be Updeted ");
+                    return View(UpdatePlan);
+                }
+
+            }
+
+
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+
+        public async Task<IActionResult> ToggleStatus(int id,CancellationToken ct)
+        {
+            var result = await _planService.ToggleActivationAsync(id);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Plan Activity Chamged";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Plan Activity Cannot be Changed";
+            }
+            return
+                RedirectToAction(nameof(Index));
+
+        }
+
+
 
 
 
@@ -64,5 +107,6 @@ namespace GymMangmentSystemDemo_02.Controllers
         {
             return View();
         }
+
     }
 }

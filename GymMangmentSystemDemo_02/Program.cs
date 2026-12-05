@@ -1,7 +1,10 @@
 using GymMangmentSystemDemo_02.Context;
 using GymMangmentSystemDemo_02.Repositories.Contract;
 using GymMangmentSystemDemo_02.Repsitories;
+using GymMangmentSystemDemo_02.Service.Contract;
+using GymMangmentSystemDemo_02.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +17,7 @@ builder.Services.AddDbContext<GymDbContext>(options =>
 );
 builder.Services.AddScoped<IPlanRepositoriy,PlanRepositories>();
 builder.Services.AddScoped<IMembershipRepository,MembershipRepostiory>();
+builder.Services.AddScoped<IPlanService,PlanService>(); 
 
 var app = builder.Build();
 

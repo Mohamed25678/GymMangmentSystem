@@ -1,4 +1,5 @@
 ﻿using GymMangmentSystemDemo_02.Entites;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -18,6 +19,7 @@ namespace GymMangmentSystemDemo_02.Configrutions
                 t.HasCheckConstraint("DurationDays_Check", "DurationDays Between 1 AND 365");
 
             });
+            
         }
     }
 }

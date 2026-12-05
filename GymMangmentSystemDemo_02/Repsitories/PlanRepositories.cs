@@ -21,6 +21,19 @@ namespace GymMangmentSystemDemo_02.Repsitories
             return plans;
         }
 
+        public async Task<int> UpdatedAsync(CancellationToken ct)
+        {
+            try
+            {
+                return await _dbContext.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            } 
+        }
+
         async Task<Plan?> IPlanRepositoriy.GetByIdAsync(int id, CancellationToken ct)
         {
             return await _dbContext.Plans.FindAsync([id], ct);
