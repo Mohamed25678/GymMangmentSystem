@@ -66,7 +66,7 @@ namespace GymMangmentSystemDemo_02.Services
                 return false;
                 plan.IsActive = !plan.IsActive;
 
-                plan.UpdtaedAt = DateTime.Now;
+                plan.UpdatedAt = DateTime.Now;
 
             return await _planRepositoriy.UpdatedAsync(ct) > 0;
 
@@ -93,7 +93,7 @@ namespace GymMangmentSystemDemo_02.Services
             plan.Description = updatePlan.Description;
                 plan.DurationDays = updatePlan.DurationDays;
 
-            plan.UpdtaedAt = DateTime.Now;
+            plan.UpdatedAt = DateTime.Now;
             
 
             var result = await _planRepositoriy.UpdatedAsync(ct) > 0;
