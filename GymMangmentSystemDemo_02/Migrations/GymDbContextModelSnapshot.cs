@@ -50,12 +50,12 @@ namespace GymMangmentSystemDemo_02.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("VarChar");
+                        .HasColumnType("varchar");
 
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(11)
-                        .HasColumnType("VarChar");
+                        .HasColumnType("varchar");
 
                     b.Property<DateTime>("UpdtaedAt")
                         .HasColumnType("datetime2");
@@ -129,7 +129,7 @@ namespace GymMangmentSystemDemo_02.Migrations
 
                     b.HasIndex("PlanId");
 
-                    b.ToTable("memberShips");
+                    b.ToTable("MemberShips");
                 });
 
             modelBuilder.Entity("GymMangmentSystemDemo_02.Entites.Plan", b =>
@@ -160,6 +160,7 @@ namespace GymMangmentSystemDemo_02.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("UpdtaedAt")
@@ -169,7 +170,7 @@ namespace GymMangmentSystemDemo_02.Migrations
 
                     b.ToTable("Plans", t =>
                         {
-                            t.HasCheckConstraint("DurationDays_Check", "DurationDays Between 1 AND 356");
+                            t.HasCheckConstraint("DurationDays_Check", "DurationDays Between 1 AND 365");
                         });
                 });
 
@@ -181,10 +182,11 @@ namespace GymMangmentSystemDemo_02.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("Capacity")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -199,24 +201,18 @@ namespace GymMangmentSystemDemo_02.Migrations
                     b.Property<int>("TrainerId")
                         .HasColumnType("int");
 
-                    b.Property<int>("TranierId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("UpdtaedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("capacity")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("TranierId");
+                    b.HasIndex("TrainerId");
 
                     b.ToTable("Sessions", t =>
                         {
-                            t.HasCheckConstraint("Session_CapacityCheck", "Capacity between 1 AND 25 ");
+                            t.HasCheckConstraint("Session_CapacityCheck", "Capacity BETWEEN 1 AND 25");
 
-                            t.HasCheckConstraint("Session_StartEndCheck", "EndDate>StartDate");
+                            t.HasCheckConstraint("Session_StartEndCheck", "EndDate > StartDate");
                         });
                 });
 
@@ -246,12 +242,12 @@ namespace GymMangmentSystemDemo_02.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("VarChar");
+                        .HasColumnType("varchar");
 
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(11)
-                        .HasColumnType("VarChar");
+                        .HasColumnType("varchar");
 
                     b.Property<int>("Specialtes")
                         .HasColumnType("int");
@@ -298,7 +294,7 @@ namespace GymMangmentSystemDemo_02.Migrations
 
             modelBuilder.Entity("GymMangmentSystemDemo_02.Entites.MemberShip", b =>
                 {
-                    b.HasOne("GymMangmentSystemDemo_02.Entites.Member", "member")
+                    b.HasOne("GymMangmentSystemDemo_02.Entites.Member", "Member")
                         .WithMany("MemberSupscriptions")
                         .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -310,16 +306,16 @@ namespace GymMangmentSystemDemo_02.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Plan");
+                    b.Navigation("Member");
 
-                    b.Navigation("member");
+                    b.Navigation("Plan");
                 });
 
             modelBuilder.Entity("GymMangmentSystemDemo_02.Entites.Session", b =>
                 {
                     b.HasOne("GymMangmentSystemDemo_02.Entites.Tranier", "Tranier")
                         .WithMany("Sessions")
-                        .HasForeignKey("TranierId")
+                        .HasForeignKey("TrainerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
