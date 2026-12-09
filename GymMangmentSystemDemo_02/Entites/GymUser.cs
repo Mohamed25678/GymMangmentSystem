@@ -10,7 +10,7 @@ namespace GymMangmentSystemDemo_02.Entites
         public string Email { get; set; } = default!;
         public string Phone { get; set; } = default!;
         public DateOnly DateOfBirth { get; set; }
-        public Gende Gender { get; set; }
+        public Gender Gender { get; set; }
         public Address Address { get; set; } = default!;
         
 
