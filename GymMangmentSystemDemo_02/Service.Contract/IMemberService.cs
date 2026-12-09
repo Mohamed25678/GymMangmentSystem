@@ -1,4 +1,5 @@
-﻿using GymMangmentSystemDemo_02.ViewModels.MemberViewModels;
+﻿
+using GymMangmentSystemDemo_02.ViewModels.MemberViewModels;
 
 namespace GymMangmentSystemDemo_02.Service.Contract
 {
@@ -6,6 +7,11 @@ namespace GymMangmentSystemDemo_02.Service.Contract
     {
         Task<IEnumerable<MemberViewModel>> GetMembersAsync(CancellationToken ct = default);
 
-        Task<MemberDetailsViewModel?>GetMemberDetailsWithPlan(int id, CancellationToken ct = default);
+        Task<MemberDetailsViewModel?> GetMemberDetailsWithPlan(int id, CancellationToken ct = default);
+
+        Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default);
+        Task<UpdateMemberViewModel?> GetMemberToUpdate(int id, CancellationToken ct = default);
+        Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default);
+        Task<bool> RemoveMemberAsync(int id, CancellationToken ct = default);
     }
 }

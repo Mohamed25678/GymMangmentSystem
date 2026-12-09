@@ -1,4 +1,6 @@
 using GymMangmentSystemDemo_02.Context;
+using GymMangmentSystemDemo_02.DataSeeding;
+using GymMangmentSystemDemo_02.Extentions;
 using GymMangmentSystemDemo_02.Profiles;
 using GymMangmentSystemDemo_02.Repositories.Contract;
 using GymMangmentSystemDemo_02.Repsitories;
@@ -25,6 +27,8 @@ builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile())
 
 var app = builder.Build();
 
+await app.MigratieAndSeedAsync();
+ 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
