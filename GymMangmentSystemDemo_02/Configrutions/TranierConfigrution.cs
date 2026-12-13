@@ -6,9 +6,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace GymMangmentSystemDemo_02.Configrutions
 {
     public class TranierConfigrution
-        : GymUserConfigrution<Tranier>
+        : GymUserConfigrution<Trainer>
     {
-        public override void Configure(EntityTypeBuilder<Tranier> builder)
+        public override void Configure(EntityTypeBuilder<Trainer> builder)
         {
             base.Configure(builder);
 

@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using GymMangmentSystemDemo_02.Entites;
+using GymMangmentSystemDemo_02.ViewModels.MemberShipViewModels;
 using GymMangmentSystemDemo_02.ViewModels.MemberViewModels;
+using GymMangmentSystemDemo_02.ViewModels.TranierViewModels;
 
 namespace GymMangmentSystemDemo_02.Profiles
 {
@@ -8,11 +10,14 @@ namespace GymMangmentSystemDemo_02.Profiles
     {
         public MappingProfile()
         {
-            NewMethod();
-
+            MapMember();
+            MapTrainer();
+            MapMemberShip();
         }
 
-        private void NewMethod()
+
+
+        private void MapMember()
         {
             CreateMap<Member, MemberViewModel>();
             ///
@@ -45,6 +50,53 @@ namespace GymMangmentSystemDemo_02.Profiles
 
        });
 
+        }
+        private void MapTrainer()
+        {
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    City = src.City,
+                    Street = src.Street
+
+                }));
+
+
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(Dest => Dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
+                .ForMember(Dest => Dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+                .ForMember(Dest => Dest.Specialties, opt => opt.MapFrom(src => src.Specialtes.ToString()))
+                .ForMember(Dest => Dest.Address,
+                opt => opt.MapFrom(src => $"{src.Address.BuildingNumber}-{src.Address.Street}-{src.Address.City}"));
+
+            CreateMap<Trainer, TrainerToUpdateViewModel>()
+                .ForMember(Dest => Dest.Street, opt => opt.MapFrom(src => src.Address.Street))
+                .ForMember(Dest => Dest.City, opt => opt.MapFrom(src => src.Address.City))
+                .ForMember(Dest => Dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber));
+
+            CreateMap<TrainerToUpdateViewModel, Trainer>()
+                .ForMember(Dest => Dest.Name, opt => opt.Ignore())
+                .AfterMap((src, Dest) =>
+                {
+
+                });
+
+
+
+
+
+
+
+
+        }
+        private void MapMemberShip()
+        {
+            CreateMap<MemberShip, MemberShipViewModel>();
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+                
         }
     }
 }

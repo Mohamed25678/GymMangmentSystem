@@ -12,6 +12,6 @@
 
         public int TrainerId { get; set; }
 
-        public Tranier Tranier { get; set; } = default!;
+        public Trainer Tranier { get; set; } = default!;
     }
 }

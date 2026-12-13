@@ -23,6 +23,12 @@ builder.Services.AddScoped<IMembershipRepository,MembershipRepostiory>();
 builder.Services.AddScoped<IPlanService,PlanService>(); 
 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
 builder.Services.AddScoped<IMemberService, MemberService>();
+//builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+builder.Services.AddScoped<ITranierService, TrainerService>();
+builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<IMembersShipService, MemberShipService>();
+
 builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));
 
 var app = builder.Build();

@@ -21,7 +21,7 @@ namespace GymMangmentSystemDemo_02.Context
         }
 
         public DbSet<Member> Members { get; set; }
-        public DbSet<Tranier> Traniers { get; set; }
+        public DbSet<Trainer> Traniers { get; set; }
         public DbSet<Session> Sessions { get; set; }
         public DbSet<Plan> Plans { get; set; }
         public DbSet<MemberShip> MemberShips { get; set; }

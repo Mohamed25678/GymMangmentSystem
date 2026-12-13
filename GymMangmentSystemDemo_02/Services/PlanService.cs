@@ -18,7 +18,7 @@ namespace GymMangmentSystemDemo_02.Services
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct) { 
         
     
-            var plans = await _planRepositoriy.GetAllAsync(ct);
+            var plans = await _planRepositoriy.GetAllAsync(ct:ct);
 
 
             var PlanViewModels = plans.Select(p => new PlanViewModel()
@@ -103,7 +103,7 @@ namespace GymMangmentSystemDemo_02.Services
 
         private async Task<bool> HasCurrentActiveMemberSHipAsync(int planId,CancellationToken ct)
         {
-            var hasActiveMemberships = await _membershipRepository.AnyAsync(m => m.PlanId == planId && m.EndDate > DateTime.Now, ct);
+            var hasActiveMemberships = await _membershipRepository.ANyASync(m => m.PlanId == planId && m.EndDate > DateTime.Now, ct);
 
             return hasActiveMemberships;
         }

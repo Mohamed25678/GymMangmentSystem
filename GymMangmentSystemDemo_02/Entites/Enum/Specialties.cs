@@ -1,6 +1,6 @@
 ﻿namespace GymMangmentSystemDemo_02.Entites.Enum
 {
-    public enum Specialtes
+    public enum Specialties
     {
         GenralFitness=1,
         Boxing,

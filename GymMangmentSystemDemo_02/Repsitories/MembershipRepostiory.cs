@@ -6,19 +6,30 @@ using System.Linq.Expressions;
 
 namespace GymMangmentSystemDemo_02.Repsitories
 {
-    public class MembershipRepostiory : IMembershipRepository
+    public class MembershipRepostiory : GenericRepository<MemberShip>,IMembershipRepository
     {
-        private readonly GymDbContext _dbContext;
+       
 
-        public MembershipRepostiory(GymDbContext dbContext)
+        public MembershipRepostiory(GymDbContext dbContext):base(dbContext)
         {
-            _dbContext = dbContext;
+            
         }
-        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct)
+
+
+        public async Task<IEnumerable<MemberShip>> GetAllMeberShipsWithPlanAsync(CancellationToken ct = default)
         {
+            return await _dbContext.MemberShips
+                .Include(ms => ms.Member)
+                .Include(ms => ms.Plan)
+                .OrderBy(ms=>ms.StartDate)
+                .ToListAsync(ct);
+        }
 
-            return await _dbContext.MemberShips.AnyAsync(predicate, ct);
-
+        public async Task<DateTime?> GetLatestMemberShipEndDate(int memberid, CancellationToken ct = default)
+        {
+            return await _dbContext.MemberShips
+                 .Where(ms => ms.MemberId == memberid && ms.EndDate > DateTime.Now)
+                 .MaxAsync(ms =>(DateTime?) ms.EndDate);
         }
     }
 }

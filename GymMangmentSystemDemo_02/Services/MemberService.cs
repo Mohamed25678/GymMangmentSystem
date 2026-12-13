@@ -22,7 +22,7 @@ namespace GymMangmentSystemDemo_02.Services
 
         public async Task<IEnumerable<MemberViewModel>> GetMembersAsync(CancellationToken ct = default)
         {
-            var members = await _memberRepository.GetMembersAsync(ct);
+            var members = await _memberRepository.GetAllAsync(ct);
 
            return _mapper.Map<IEnumerable<MemberViewModel>>(members);
            
@@ -62,7 +62,7 @@ namespace GymMangmentSystemDemo_02.Services
 
         public async Task<UpdateMemberViewModel?> GetMemberToUpdate(int id, CancellationToken ct = default)
         {
-            var member = await _memberRepository.FirstOrDefault(m => m.Id == id);
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id);
 
             if (member is null)
                 return null;
@@ -71,7 +71,7 @@ namespace GymMangmentSystemDemo_02.Services
 
         public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default)
         {
-            var member = await _memberRepository.FirstOrDefault(m => m.Id == id, tracking: true, ct);
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, tracking: true, ct);
             if (member is null)
                 return false;
 
@@ -82,17 +82,17 @@ namespace GymMangmentSystemDemo_02.Services
                 return false;
             _mapper.Map(model, member);
             member.UpdatedAt = DateTime.UtcNow;
-            var result = await _memberRepository.UpdateMemberAsync(ct);
+            var result = await _memberRepository.UpdateAsync(ct);
             return result > 0;
         }
 
         public async Task<bool> RemoveMemberAsync(int id, CancellationToken ct = default)
         {
-            var member = await _memberRepository.FirstOrDefault(m=> m .Id==id, true, ct);
+            var member = await _memberRepository.FirstOrDefaultAsync(m=> m .Id==id, true, ct);
             if (member is null)
                 return false;
 
-            if (await _memberShipRepository.AnyAsync(ms => ms.MemberId == id && ms.EndDate > DateTime.Now, ct))
+            if (await _memberShipRepository.ANyASync(ms => ms.MemberId == id && ms.EndDate > DateTime.Now, ct))
                 return false;
 
             var result = await _memberRepository.DeleteAsync(member, ct);

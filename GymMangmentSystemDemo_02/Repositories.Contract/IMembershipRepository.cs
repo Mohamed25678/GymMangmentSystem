@@ -3,9 +3,12 @@ using System.Linq.Expressions;
 
 namespace GymMangmentSystemDemo_02.Repositories.Contract
 {
-    public interface IMembershipRepository
+    public interface IMembershipRepository:IGenericRepository<MemberShip>
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct);
+       
 
+        Task<IEnumerable<MemberShip>> GetAllMeberShipsWithPlanAsync(CancellationToken ct = default);
+        Task<DateTime?> GetLatestMemberShipEndDate(int memberid, CancellationToken ct = default);
+       
     }
 }

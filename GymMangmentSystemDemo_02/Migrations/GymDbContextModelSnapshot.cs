@@ -57,7 +57,7 @@ namespace GymMangmentSystemDemo_02.Migrations
                         .HasMaxLength(11)
                         .HasColumnType("varchar");
 
-                    b.Property<DateTime>("UpdtaedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("photo")
@@ -120,7 +120,7 @@ namespace GymMangmentSystemDemo_02.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("UpdtaedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -163,7 +163,7 @@ namespace GymMangmentSystemDemo_02.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("UpdtaedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -201,7 +201,7 @@ namespace GymMangmentSystemDemo_02.Migrations
                     b.Property<int>("TrainerId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdtaedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -216,7 +216,7 @@ namespace GymMangmentSystemDemo_02.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymMangmentSystemDemo_02.Entites.Tranier", b =>
+            modelBuilder.Entity("GymMangmentSystemDemo_02.Entites.Trainer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -252,13 +252,13 @@ namespace GymMangmentSystemDemo_02.Migrations
                     b.Property<int>("Specialtes")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdtaedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("hireDate")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty<Dictionary<string, object>>("Address", "GymMangmentSystemDemo_02.Entites.Tranier.Address#Address", b1 =>
+                    b.ComplexProperty<Dictionary<string, object>>("Address", "GymMangmentSystemDemo_02.Entites.Trainer.Address#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -313,7 +313,7 @@ namespace GymMangmentSystemDemo_02.Migrations
 
             modelBuilder.Entity("GymMangmentSystemDemo_02.Entites.Session", b =>
                 {
-                    b.HasOne("GymMangmentSystemDemo_02.Entites.Tranier", "Tranier")
+                    b.HasOne("GymMangmentSystemDemo_02.Entites.Trainer", "Tranier")
                         .WithMany("Sessions")
                         .HasForeignKey("TrainerId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -332,7 +332,7 @@ namespace GymMangmentSystemDemo_02.Migrations
                     b.Navigation("pLanSupscription");
                 });
 
-            modelBuilder.Entity("GymMangmentSystemDemo_02.Entites.Tranier", b =>
+            modelBuilder.Entity("GymMangmentSystemDemo_02.Entites.Trainer", b =>
                 {
                     b.Navigation("Sessions");
                 });
