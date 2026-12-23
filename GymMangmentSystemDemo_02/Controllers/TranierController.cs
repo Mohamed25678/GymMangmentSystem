@@ -1,11 +1,15 @@
 ﻿using GymMangmentSystemDemo_02.Service.Contract;
 using GymMangmentSystemDemo_02.ViewModels.MemberViewModels;
 using GymMangmentSystemDemo_02.ViewModels.TranierViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics.Eventing.Reader;
 
 namespace GymMangmentSystemDemo_02.Controllers
 {
+    [Authorize(Roles ="SuperAdmin")]
+
+
     public class TranierController : Controller
     {
         private readonly ITranierService _tranierService;

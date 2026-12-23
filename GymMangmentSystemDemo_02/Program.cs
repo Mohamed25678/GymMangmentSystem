@@ -1,11 +1,14 @@
 using GymMangmentSystemDemo_02.Context;
 using GymMangmentSystemDemo_02.DataSeeding;
+using GymMangmentSystemDemo_02.Entites.identity;
 using GymMangmentSystemDemo_02.Extentions;
 using GymMangmentSystemDemo_02.Profiles;
 using GymMangmentSystemDemo_02.Repositories.Contract;
 using GymMangmentSystemDemo_02.Repsitories;
 using GymMangmentSystemDemo_02.Service.Contract;
 using GymMangmentSystemDemo_02.Services;
+using GymMangmentSystemDemo_02.Settings;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -29,8 +32,32 @@ builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped<IMembersShipService, MemberShipService>();
 
+builder.Services.AddScoped<IAnalyticalService, AnalyticalService>();
 builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));
 
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+    options.Password.RequiredLength = 6;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireLowercase = true;
+    options.Lockout.MaxFailedAccessAttempts = 6;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
+})
+
+    .AddEntityFrameworkStores<GymDbContext>()
+    .AddDefaultTokenProviders();
+
+builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
+{
+    options.TokenLifespan = TimeSpan.FromHours(2);
+});
+builder.Services.AddScoped<IMailService, MailService>();
+builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+
+
+    
 var app = builder.Build();
 
 await app.MigratieAndSeedAsync();

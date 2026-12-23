@@ -51,7 +51,8 @@ namespace GymMangmentSystemDemo_02.ViewModels.MemberViewModels
 
         public string Street { get; set; } = default!;
 
-
+        public string PhotoFile { get; set; } = default!;
+        public string FileName { get; set; } = default!;
 
 
 

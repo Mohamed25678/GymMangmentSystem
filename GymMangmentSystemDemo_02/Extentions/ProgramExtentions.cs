@@ -1,5 +1,7 @@
 ﻿using GymMangmentSystemDemo_02.Context;
 using GymMangmentSystemDemo_02.DataSeeding;
+using GymMangmentSystemDemo_02.Entites.identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Runtime.CompilerServices;
 
@@ -23,7 +25,13 @@ namespace GymMangmentSystemDemo_02.Extentions
             var folderSeedPath = Path.Combine(app.Environment.ContentRootPath, "wwroot", "files");
             await GymDataSeeding.SeedAsync(dbContext, folderSeedPath, looger);
 
+            var roleManger = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManger = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
+
+
+            await IdentityDataSeeding.SeedIdentityAsync(userManger, roleManger, looger);
         }
     }
 }
+ 

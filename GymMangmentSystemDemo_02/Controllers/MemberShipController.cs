@@ -1,11 +1,14 @@
 ﻿using GymMangmentSystemDemo_02.Service.Contract;
 using GymMangmentSystemDemo_02.ViewModels.MemberShipViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ActionConstraints;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace GymMangmentSystemDemo_02.Controllers
 {
+    [Authorize]
+
     public class MemberShipController : Controller
     {
         private readonly IMembersShipService _membersShipService;

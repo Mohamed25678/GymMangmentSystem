@@ -61,5 +61,10 @@ namespace GymMangmentSystemDemo_02.Repsitories
                 return 0;
             }
         }
+
+        public async Task<int> CountAsync(Expression<Func<TEntity, bool>>? expression = null, CancellationToken ct = default)
+        {
+            return expression is null ? await _set.CountAsync(ct) : await _set.CountAsync(expression, ct);
+        }
     }
 }

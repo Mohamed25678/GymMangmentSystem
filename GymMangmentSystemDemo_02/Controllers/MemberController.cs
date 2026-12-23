@@ -1,9 +1,11 @@
 ﻿using GymMangmentSystemDemo_02.Service.Contract;
 using GymMangmentSystemDemo_02.ViewModels.MemberViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymMangmentSystemDemo_02.Controllers
 {
+    [Authorize(Roles ="SuperAdmin")]
 
     public class MemberController : Controller
     {

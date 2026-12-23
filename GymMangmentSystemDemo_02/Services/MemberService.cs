@@ -12,12 +12,14 @@ namespace GymMangmentSystemDemo_02.Services
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
         private readonly IMembershipRepository _memberShipRepository;
+       
 
         public MemberService(IMemberRepository memberRepository,IMapper mapper,IMembershipRepository memberShipRepository)
         {
             _memberRepository = memberRepository;
            _mapper = mapper;
             _memberShipRepository = memberShipRepository;
+           
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetMembersAsync(CancellationToken ct = default)
@@ -40,6 +42,8 @@ namespace GymMangmentSystemDemo_02.Services
             return _mapper.Map<MemberDetailsViewModel>(member);
         }
 
+        private const string photoFolder = "MembersPicture";
+
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
         {
             var isOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-16));
@@ -53,11 +57,15 @@ namespace GymMangmentSystemDemo_02.Services
             if (!await _memberRepository.ANyASync(m => m.Phone == model.Phone))
                 return false;
 
-            var member = _mapper.Map<Member>(model);
 
-            var result = await _memberRepository.AddAsync(member,ct);
 
-            return result > 0;
+            var members = _mapper.Map<Member>(model);
+
+            var result = await _memberRepository.AddAsync(members,ct);
+           
+               
+            return result > 0 ;
+            
         }
 
         public async Task<UpdateMemberViewModel?> GetMemberToUpdate(int id, CancellationToken ct = default)
