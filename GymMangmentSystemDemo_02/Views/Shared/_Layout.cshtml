@@ -11,16 +11,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-    <!-- BACKEND: assets/ folder -->
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons/font/bootstrap-icons.min.css" />
-    <!-- BACKEND: assets/ folder -->
+    
     <link rel="stylesheet" href="~/css/route.css" />
 </head>
 <body>
     <div class="app">
         <aside class="sidebar">
-            <!-- BACKEND: Links  instead of .html files -->
+          
             <a class="brand" asp-controller="Home" asp-action="Index">
                 <span class="brand-mark">R</span>
                 <span class="brand-text">
@@ -35,13 +33,18 @@
                     <!-- BACKEND: Home / Index -->
                     <a class="nav-link-r" asp-controller="Home"asp-action="Index"><i class="bi bi-grid-1x2"></i> Dashboard</a>
                 </div>
-                <div class="nav-group">
-                    <div class="nav-label">People</div>
-                    <!-- BACKEND: Member / Index  -->
-                    <a class="nav-link-r" asp-controller="Member"asp-action="Index"><i class="bi bi-people"></i> Members</a>
-                    <!-- BACKEND: Trainer / Index  -->
-                    <a class="nav-link-r" asp-controller="Tranier"asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
-                </div>
+                @if (User.IsInRole("SuperAdmin"))
+                    {
+                    <div class="nav-group">
+                        <div class="nav-label">People</div>
+                    
+                        <a class="nav-link-r" asp-controller="Member" asp-action="Index"><i class="bi bi-people"></i> Members</a>
+
+                        <a class="nav-link-r" asp-controller="Tranier" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
+                    </div>
+                        
+                    }
+              
                 <div class="nav-group">
                     <div class="nav-label">Gym</div>
                     <!-- BACKEND: Plan / Index -->
@@ -71,10 +74,26 @@
                 <div class="topbar-right">
                     <!-- BACKEND: Today's date With Format dddd, d MMM yyyy -->
                         <span class="date-chip"><i class="bi bi-calendar3"></i>@DateTime.Now.ToString("dddd, d MMM yyyy")</span>
+                        @*<span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, d MMM yyyy")</span>*@
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="user-chip">
+                                <span class="avatar-txt">@(User.Identity.Name![..1].ToUpper())</span>
+                                <span class="who">
+                                    <b>@User.Identity.Name</b>
+                                    <small>@(User.IsInRole("SuperAdmin") ? "Super admin" : "Admin")</small>
+                                </span>
+                                @* Logout is a POST form, not a link *@
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="icon-btn danger" title="Logout" aria-label="Logout"><i class="bi bi-box-arrow-right"></i></button>
+                                </form>
+                            </div>
+                        }
+
                 </div>
             </header>
-
-    </header>
+ 
+     
     <div class="container">
         <main class="content">
             @RenderBody()
@@ -85,6 +104,9 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
+
     @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("ValidationScripts",required: false);
 </body>
 </html>

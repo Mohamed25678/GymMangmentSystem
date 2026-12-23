@@ -1,6 +1,6 @@
 ﻿namespace GymMangmentSystemDemo_02.Entites.Enum
 {
-    public enum Gende
+    public enum Gender
     {
         Male=1,
         Female
